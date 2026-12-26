@@ -1,4 +1,5 @@
 import {count,selectPages,pageMarkdown} from "./text.mjs";
+import {pageDelay} from "./pace.mjs";
 import * as cache from "./cache.mjs";
 const $=id=>document.getElementById(id);
 const show=(id,visible)=>{$(id).hidden=!visible;};
@@ -66,8 +67,23 @@ function bytes(size) {
   const level=Math.min(3,Math.max(0,Math.floor(Math.log(size||1)/Math.log(1024))));
   return (size/1024**level).toLocaleString("tr-TR",{maximumFractionDigits:1})+" "+["bayt","KB","MB","GB"][level];
 }
+function updateSpeedControl(){
+  const available=["ready","busy","paused"].includes(phase) && $("ocr").value!=="off";
+  show("speedControl",available);
+  if(!available) $("fastMode").checked=false;
+  put("speedHint",$("fastMode").checked
+    ?"OCR molaları 80 ms’ye indi. İşlemci kullanımı artabilir."
+    :"Taranmış sayfalarda beklemeyi kısaltır. OCR kalitesi değişmez.");
+}
+$("ocr").addEventListener("change",updateSpeedControl);
+$("fastMode").addEventListener("change",()=>{
+  updateSpeedControl();
+  recentSpeed=0;
+  put("estimate","");
+});
 function render(next=phase){
   phase=next;
+  updateSpeedControl();
   const active=phase==="busy", ready=phase==="ready", done=phase==="done", paused=phase==="paused";
   const working=active||paused||done;
   show("drop",phase==="idle");
@@ -282,7 +298,7 @@ async function processPages(){
         doc=reader=null;
       }
       const elapsed=performance.now()-start;
-      const rest=record.ocr?Math.min(750,100+elapsed*.2):job.done%8===0?18:0;
+      const rest=pageDelay(record.ocr,elapsed,job.done,$("fastMode").checked);
       recentSpeed=recentSpeed?recentSpeed*.87+(elapsed+rest)*.13:elapsed+rest;
       updateProgress();
       if(!stop && rest && job.done<pages.length) await wait(rest);

@@ -152,3 +152,13 @@ dialog .wide{width:100%;margin-top:12px}
 }
 @media(max-width:365px){nav{gap:0}#repo,#shareSite,#help,#theme{width:32px}.bar{padding:0 8px}}
 @media(max-width:480px){#sharing .buttons{flex-direction:column-reverse;align-items:stretch}}
+#speedControl{margin:18px 4px 0;cursor:pointer;border-radius:12px;background:var(--drop);padding:14px 16px;gap:12px}
+#speedControl .ico{color:var(--teal);width:22px;height:22px}
+.speedText{flex:1;display:grid;gap:3px}
+#speedHint{font-weight:430}
+#fastMode{appearance:none;flex:none;cursor:pointer;width:46px;height:26px;margin:0;padding:3px;border:none;background:#788793;border-radius:20px;transition:background .16s}
+#fastMode:before{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform .16s}
+#fastMode:checked{background:var(--accent)}
+#fastMode:checked:before{transform:translateX(20px)}
+#fastMode:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:480px){#speedControl{padding:12px;gap:8px}#speedControl .ico{display:none}}

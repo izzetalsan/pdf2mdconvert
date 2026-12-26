@@ -96,6 +96,11 @@
         </div>
       </div>
     </div>
+    <label id="speedControl" for="fastMode" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg>
+      <span class="speedText"><span>Hızlı mod</span><span class="small" id="speedHint"></span></span>
+      <input id="fastMode" type="checkbox" role="switch" autocomplete="off" aria-label="Hızlı mod" aria-describedby="speedHint">
+    </label>
     <div role="alert" id="error" hidden></div>
     <div id="cacheHint" class="small" hidden></div>
     <div id="actions" hidden>
@@ -140,6 +145,7 @@
   <h3>Metni dönüştürün</h3>
   <p>Otomatik mod, metni doğrudan alır ve metin bulunmayan sayfalarda Türkçe optik karakter tanıma (OCR) kullanır. Tarama kalitesi, sütunlar ve tablolar sonucu etkileyebilir. Görseller çıktıya eklenmez.</p>
   <h3>Büyük belgelerde ara verin</h3>
+  <p>Hızlı mod, taranmış sayfalar arasındaki beklemeyi kısaltır. Görüntü çözünürlüğü ve OCR ayarları aynı kalır. Cihazınız ısınırsa işlem sürerken hızlı modu kapatabilirsiniz.</p>
   <p>Sayfalar tek tek işlenir. Taranmış belgeler daha uzun sürer. İşlem sırasında sekmeyi açık tutun. Duraklatıp hazır sayfaları indirebilirsiniz.</p>
   <p>Tarayıcı izin verirse metin geçici olarak bu cihazda saklanır. Sekmeyi kapatırsanız aynı PDF’yi yeniden seçerek devam edebilirsiniz. Dosyayı kaldırdığınızda, başka bir işleme başladığınızda veya son işlemden 24 saat sonra siteyi yeniden açtığınızda kayıt silinir.</p>
   <h3>ZIP olarak indirin</h3>

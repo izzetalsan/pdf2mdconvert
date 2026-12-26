@@ -2,6 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {selectPages,ocrMarkdown,linesFromPDF,pdfMarkdown} from "../public/text.mjs";
 import {unzipSync} from "../public/lib/fflate.mjs";
+import {pageDelay} from "../public/pace.mjs";
+
+test("Varsayılan OCR beklemesi korunur ve hızlı mod sadece OCR molalarını değiştirir",()=>{
+  assert.equal(pageDelay(true,1000,1),300);
+  assert.equal(pageDelay(true,4100,1),750);
+  assert.equal(pageDelay(true,4100,1,true),80);
+  assert.equal(pageDelay(true,4100,2,false),750);
+  for(const fast of [true,false]){
+    assert.equal(pageDelay(false,20,1,fast),0);
+    assert.equal(pageDelay(false,20,8,fast),18);
+  }
+});
 
 test("Sayfa seçimi sıralanır, aynı sayfa iki kez eklenmez",()=>{
   assert.deepEqual(selectPages("9, 2-4, 3–5",9),[2,3,4,5,9]);

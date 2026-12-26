@@ -16,6 +16,8 @@ Projeyi faydalı bulduysanız GitHub’da **Star** düğmesiyle destekleyebilirs
 
 ## Gizlilik ve büyük belgeler
 
+**Hızlı mod** başlangıçta kapalıdır. PDF seçtikten sonra veya dönüşüm sürerken açabilirsiniz. OCR ile okunan sayfaların arasındaki beklemeyi en fazla 750 ms’den 80 ms’ye düşürür. Sayfa çözünürlüğü, dil modeli ve eşzamanlı işlem sayısı değişmez. İşlemci kullanımı artabilir. Metin katmanından doğrudan okunan sayfalara etkisi yoktur.
+
 - PDF, parola ve dönüştürülen metin sunucuya gönderilmez. **Paylaş** düğmesi yalnızca uygulamanın herkese açık adresini paylaşır.
 - Tarayıcı izin verirse son işin metni ve ilerleme bilgisi IndexedDB’de saklanır. Aynı tarayıcıda aynı dosyayı tekrar seçerek devam edebilirsiniz. Paylaşılan bir cihaz kullanıyorsanız işlemin sonunda dosyayı kaldırın.
 - Kayıt, dosyayı kaldırınca, yeni bir dönüştürme başlatınca veya son işlemden 24 saat geçtikten sonra uygulamayı yeniden açınca silinir.

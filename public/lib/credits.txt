@@ -1,0 +1,4 @@
+PDF.js (Mozilla), Tesseract.js, Tesseract.js-core and Tesseract traineddata (tur, eng): Apache 2.0.
+Language data packages @tesseract.js-data by Balearica: MIT.
+fflate by Arjun Barrett: MIT.
+Inter & Manrope: SIL Open Font License. See included licenses.

@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+*.log
+*.zip
+*.tar
+*.pdf
+!public/ornek.pdf
+.DS_Store
+Thumbs.db
